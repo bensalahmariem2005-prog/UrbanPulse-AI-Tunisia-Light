@@ -1,0 +1,86 @@
+{
+  "dataset": "geoboundaries_tun_grand_tunis",
+  "description": "Limites administratives (gouvernorats et niveau inférieur) du Grand Tunis.",
+  "source": "geoBoundaries (gbOpen), William & Mary geoLab",
+  "api": "https://www.geoboundaries.org/api/current/gbOpen/TUN/{level}/",
+  "collected_at_utc": "2026-11-28T15:51:01+00:00",
+  "adm1": {
+    "boundaryName": "Tunisia",
+    "boundaryISO": "TUN",
+    "boundaryYearRepresented": "2017",
+    "boundarySource": "OpenStreetMap, Wambacher",
+    "boundaryLicense": "Open Data Commons Open Database License 1.0",
+    "licenseDetail": "Open Data Commons Open Database License 1.0",
+    "licenseSource": "https://www.openstreetmap.org/copyright",
+    "buildDate": "Nov 02, 2026",
+    "gjDownloadURL": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/TUN/ADM1/geoBoundaries-TUN-ADM1.geojson"
+  },
+  "adm2": {
+    "boundaryName": "Tunisia",
+    "boundaryISO": "TUN",
+    "boundaryYearRepresented": "2017",
+    "boundarySource": "OpenStreetMap, Wambacher",
+    "boundaryLicense": "Open Data Commons Open Database License 1.0",
+    "licenseDetail": "Open Data Commons Open Database License 1.0",
+    "licenseSource": "https://www.openstreetmap.org/copyright",
+    "buildDate": "Nov 02, 2026",
+    "gjDownloadURL": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/TUN/ADM2/geoBoundaries-TUN-ADM2.geojson"
+  },
+  "study_area": [
+    "Tunis",
+    "Ariana",
+    "Ben Arous",
+    "Manouba"
+  ],
+  "crs_storage": "EPSG:4326",
+  "crs_metric": "EPSG:32632",
+  "quality_checks": {
+    "adm1": {
+      "crs": "EPSG:4326",
+      "features": 4,
+      "invalid_repaired": 0,
+      "empty": 0,
+      "bounds_ok": true
+    },
+    "adm2": {
+      "crs": "EPSG:4326",
+      "features": 48,
+      "invalid_repaired": 0,
+      "empty": 0,
+      "bounds_ok": true,
+      "area_ratio_adm2_over_adm1": 0.975,
+      "per_governorate": {
+        "Tunis": 21,
+        "Ben Arous": 12,
+        "Manouba": 8,
+        "Ariana": 7
+      }
+    },
+    "weather_points_vs_governorates": [
+      {
+        "ville": "Tunis",
+        "dans_son_gouvernorat": true,
+        "distance_au_centroide_km": 0.7
+      },
+      {
+        "ville": "Ariana",
+        "dans_son_gouvernorat": true,
+        "distance_au_centroide_km": 9.7
+      },
+      {
+        "ville": "Ben Arous",
+        "dans_son_gouvernorat": true,
+        "distance_au_centroide_km": 13.6
+      },
+      {
+        "ville": "Manouba",
+        "dans_son_gouvernorat": true,
+        "distance_au_centroide_km": 19.9
+      }
+    ]
+  },
+  "notes": [
+    "GeoJSON de l'analytique simplifié à 0,0001 degré (~10 m) pour l'affichage ; calculs sur les GeoParquet.",
+    "Attribution requise : voir le champ de licence ci-dessus (valeur fournie par l'API)."
+  ]
+}
