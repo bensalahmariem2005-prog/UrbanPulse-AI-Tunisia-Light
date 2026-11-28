@@ -1,0 +1,33 @@
+# Secrets
+.env
+*.key
+*.pem
+
+# Données volumineuses (téléchargées par scripts, jamais dans GitHub)
+data/raw/*
+data/processed/*
+data/analytics/*
+data/external/*
+!data/*/.gitkeep
+
+# Modèles lourds
+models/*.pkl
+models/*.joblib
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Éditeur / système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Divers
+*.log
+*.sqlite
+*.db
