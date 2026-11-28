@@ -1,0 +1,44 @@
+{
+  "dataset": "copernicus_dem_glo30_grand_tunis",
+  "source": "Copernicus DEM GLO-30 Public, AWS Open Data (Sinergise)",
+  "bucket": "https://copernicus-dem-30m.s3.amazonaws.com",
+  "collected_at_utc": "2026-11-28T20:02:51+00:00",
+  "license": "Gratuit pour le grand public selon les conditions Copernicus (voir registre AWS)",
+  "citation": "Copernicus Digital Elevation Model (DEM) was accessed on DATE from https://registry.opendata.aws/copernicus-dem",
+  "zone_bounds_lonlat": [
+    9.532620804832298,
+    36.41940161850536,
+    10.452324795259276,
+    37.14219950791636
+  ],
+  "tiles": [
+    {
+      "tile": "Copernicus_DSM_COG_10_N36_00_E009_00_DEM",
+      "status": "ok",
+      "size_mb": 43.8,
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N36_00_E009_00_DEM/Copernicus_DSM_COG_10_N36_00_E009_00_DEM.tif"
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N36_00_E010_00_DEM",
+      "status": "ok",
+      "size_mb": 30.7,
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N36_00_E010_00_DEM/Copernicus_DSM_COG_10_N36_00_E010_00_DEM.tif"
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N37_00_E009_00_DEM",
+      "status": "ok",
+      "size_mb": 11.7,
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E009_00_DEM/Copernicus_DSM_COG_10_N37_00_E009_00_DEM.tif"
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N37_00_E010_00_DEM",
+      "status": "ok",
+      "size_mb": 2.8,
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E010_00_DEM/Copernicus_DSM_COG_10_N37_00_E010_00_DEM.tif"
+    }
+  ],
+  "notes": [
+    "Modèle numérique de SURFACE (bâtiments et végétation inclus)",
+    "Altitudes relatives au géoïde EGM2008"
+  ]
+}
