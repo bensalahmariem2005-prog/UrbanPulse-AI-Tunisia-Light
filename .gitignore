@@ -31,3 +31,4 @@ Thumbs.db
 *.log
 *.sqlite
 *.db
+reports/osm_*.txt
