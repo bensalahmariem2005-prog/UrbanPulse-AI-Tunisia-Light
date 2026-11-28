@@ -32,3 +32,4 @@ Thumbs.db
 *.sqlite
 *.db
 reports/osm_*.txt
+cache/
