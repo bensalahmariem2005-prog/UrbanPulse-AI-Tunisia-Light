@@ -1,0 +1,87 @@
+{
+  "dataset": "open_meteo_hourly_grand_tunis",
+  "description": "Variables météo horaires pour 4 villes du Grand Tunis (réanalyses, pas des mesures de stations).",
+  "source": "Open-Meteo Historical Weather API",
+  "source_url": "https://archive-api.open-meteo.com/v1/archive",
+  "documentation": "https://open-meteo.com/en/docs/historical-weather-api",
+  "license": "CC BY 4.0 - Weather data by Open-Meteo.com (usage gratuit non commercial)",
+  "terms": "https://open-meteo.com/en/terms",
+  "collected_at_utc": "2026-11-28T15:21:13+00:00",
+  "period": "2016-01-01 / 2025-12-31",
+  "timezone": "Africa/Tunis",
+  "locations": [
+    {
+      "name": "Tunis",
+      "latitude": 36.8065,
+      "longitude": 10.1815
+    },
+    {
+      "name": "Ariana",
+      "latitude": 36.8665,
+      "longitude": 10.1647
+    },
+    {
+      "name": "Ben Arous",
+      "latitude": 36.7531,
+      "longitude": 10.2189
+    },
+    {
+      "name": "Manouba",
+      "latitude": 36.8101,
+      "longitude": 10.0863
+    }
+  ],
+  "grid_elevation_m": {
+    "Tunis": 11.0,
+    "Ariana": 83.0,
+    "Ben Arous": 15.0,
+    "Manouba": 30.0
+  },
+  "notes": [
+    "Coordonnées = villes chefs-lieux approximatives, pas des limites administratives.",
+    "precipitation = somme (mm) de l'heure précédente.",
+    "Valeurs manquantes écrites comme champs vides dans le CSV."
+  ],
+  "schema": {
+    "location": "texte, nom de la ville",
+    "latitude": "degrés décimaux",
+    "longitude": "degrés décimaux",
+    "time": "ISO 8601 heure locale (Africa/Tunis)",
+    "precipitation": "mm (somme de l'heure précédente)",
+    "temperature_2m": "°C",
+    "relative_humidity_2m": "%",
+    "wind_speed_10m": "km/h"
+  },
+  "quality_checks": {
+    "rows": 350688,
+    "rows_expected": 350688,
+    "duplicates_removed": 0,
+    "csv_size_bytes": 20404388,
+    "per_variable": {
+      "precipitation": {
+        "missing": 0,
+        "out_of_range": 0,
+        "min": 0.0,
+        "max": 18.1
+      },
+      "temperature_2m": {
+        "missing": 0,
+        "out_of_range": 0,
+        "min": 0.3,
+        "max": 48.7
+      },
+      "relative_humidity_2m": {
+        "missing": 0,
+        "out_of_range": 0,
+        "min": 5,
+        "max": 100
+      },
+      "wind_speed_10m": {
+        "missing": 0,
+        "out_of_range": 0,
+        "min": 0.0,
+        "max": 47.5
+      }
+    }
+  }
+}
