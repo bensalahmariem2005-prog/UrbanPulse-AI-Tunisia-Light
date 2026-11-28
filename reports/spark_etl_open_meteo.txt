@@ -1,0 +1,106 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/28 15:42:15 INFO SparkContext: Running Spark version 4.0.2
+26/11/28 15:42:15 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/11/28 15:42:15 INFO SparkContext: Java version 17.0.20
+26/11/28 15:42:16 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/28 15:42:16 INFO ResourceUtils: ==============================================================
+26/11/28 15:42:16 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/28 15:42:16 INFO ResourceUtils: ==============================================================
+26/11/28 15:42:16 INFO SparkContext: Submitted application: urbanpulse_etl
+26/11/28 15:42:16 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/28 15:42:16 INFO ResourceProfile: Limiting resource is cpu
+26/11/28 15:42:16 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/28 15:42:16 INFO SecurityManager: Changing view acls to: spark
+26/11/28 15:42:16 INFO SecurityManager: Changing modify acls to: spark
+26/11/28 15:42:16 INFO SecurityManager: Changing view acls groups to: spark
+26/11/28 15:42:16 INFO SecurityManager: Changing modify acls groups to: spark
+26/11/28 15:42:16 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/28 15:42:16 INFO Utils: Successfully started service 'sparkDriver' on port 35399.
+26/11/28 15:42:16 INFO SparkEnv: Registering MapOutputTracker
+26/11/28 15:42:16 INFO SparkEnv: Registering BlockManagerMaster
+26/11/28 15:42:16 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/28 15:42:16 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/28 15:42:16 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/28 15:42:16 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-23a57503-173a-4352-af6b-fe644df4c4e2
+26/11/28 15:42:16 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/28 15:42:16 INFO SecurityManager: Changing view acls to: spark
+26/11/28 15:42:16 INFO SecurityManager: Changing modify acls to: spark
+26/11/28 15:42:16 INFO SecurityManager: Changing view acls groups to: spark
+26/11/28 15:42:16 INFO SecurityManager: Changing modify acls groups to: spark
+26/11/28 15:42:16 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/28 15:42:16 INFO Executor: Starting executor ID driver on host 9f3a8bbbe9d6
+26/11/28 15:42:16 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/11/28 15:42:16 INFO Executor: Java version 17.0.20
+26/11/28 15:42:16 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/11/28 15:42:16 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@50edf287 for default.
+26/11/28 15:42:16 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 43133.
+26/11/28 15:42:16 INFO NettyBlockTransferService: Server created on 9f3a8bbbe9d6:43133
+26/11/28 15:42:16 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/28 15:42:16 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 9f3a8bbbe9d6, 43133, None)
+26/11/28 15:42:16 INFO BlockManagerMasterEndpoint: Registering block manager 9f3a8bbbe9d6:43133 with 434.4 MiB RAM, BlockManagerId(driver, 9f3a8bbbe9d6, 43133, None)
+26/11/28 15:42:16 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 9f3a8bbbe9d6, 43133, None)
+26/11/28 15:42:16 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 9f3a8bbbe9d6, 43133, None)
+
+===== ETL : LECTURE ET NETTOYAGE =====
+Lignes brutes             : 350688
+Lignes sans ville/date    : 0
+Doublons supprimés        : 0
+Sans précipitation        : 0 (lignes supprimées)
+Hors bornes de plausibilité: 0
+Lignes propres            : 350688
+
+===== CONTRÔLE DE CONTINUITÉ HORAIRE (par ville) =====
++---------+-----+----------------+
+|location |n    |heures_attendues|
++---------+-----+----------------+
+|Ariana   |87672|87672.0         |
+|Ben Arous|87672|87672.0         |
+|Manouba  |87672|87672.0         |
+|Tunis    |87672|87672.0         |
++---------+-----+----------------+
+
+===== FEATURES =====
+Parquet horaire écrit : hdfs://namenode:9000/urbanpulse/processed/open_meteo_hourly_features
+Parquet journalier écrit : hdfs://namenode:9000/urbanpulse/analytics/open_meteo_daily
+
+===== VÉRIFICATION PAR RELECTURE =====
+Lignes horaires relues  : 350688 (attendu 350688)
+Lignes journalières     : 14612
+root
+ |-- latitude: double (nullable = true)
+ |-- longitude: double (nullable = true)
+ |-- precipitation: double (nullable = true)
+ |-- temperature_2m: double (nullable = true)
+ |-- relative_humidity_2m: double (nullable = true)
+ |-- wind_speed_10m: double (nullable = true)
+ |-- ts: timestamp (nullable = true)
+ |-- hist_hours: integer (nullable = true)
+ |-- precip_3h: double (nullable = true)
+ |-- precip_6h: double (nullable = true)
+ |-- precip_24h: double (nullable = true)
+ |-- precip_72h: double (nullable = true)
+ |-- precip_max_24h: double (nullable = true)
+ |-- rainy_hours_24h: long (nullable = true)
+ |-- full_window_72h: boolean (nullable = true)
+ |-- is_rainy: integer (nullable = true)
+ |-- year: integer (nullable = true)
+ |-- month: integer (nullable = true)
+ |-- hour: integer (nullable = true)
+ |-- season: string (nullable = true)
+ |-- location: string (nullable = true)
+
+===== 8 JOURS LES PLUS PLUVIEUX (réanalyse, à ne pas lire comme une mesure de station) =====
++---------+----------+-------------+------------------+-----------+
+|location |date      |precip_day_mm|precip_max_hour_mm|rainy_hours|
++---------+----------+-------------+------------------+-----------+
+|Ben Arous|2021-04-23|52.0         |15.1              |17         |
+|Ariana   |2024-10-18|48.4         |9.9               |20         |
+|Ariana   |2023-06-14|47.8         |13.3              |18         |
+|Ben Arous|2024-10-18|43.2         |18.1              |19         |
+|Tunis    |2021-04-23|42.3         |10.2              |15         |
+|Ben Arous|2020-11-22|40.6         |5.4               |24         |
+|Manouba  |2025-01-17|40.2         |8.2               |14         |
+|Tunis    |2024-10-18|39.1         |10.9              |20         |
++---------+----------+-------------+------------------+-----------+
+only showing top 8 rows
